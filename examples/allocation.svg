@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" role="img" aria-labelledby="title desc">
+    <title id="title">What changed when six slots were reassigned?</title>
+    <desc id="desc">CL2N recall changes from uniform in percentage points. Great Egret targeted −0.50, diverse +7.00. Great Blue Heron targeted +3.00, diverse +1.25. Mallard targeted −0.25, diverse +4.75. Canada Goose targeted +1.00, diverse +1.50. Snowy Egret targeted 0.00, diverse −0.25. Green Heron targeted 0.00, diverse 0.00. Mean recall targeted +0.54, diverse +2.38.</desc>
+    <rect width="920" height="460" fill="white"/>
+    <g font-family="Arial, Helvetica, sans-serif" fill="#183348" font-size="17">
+      <text x="24" y="36" font-weight="700" font-size="25">What changed when six slots were reassigned?</text>
+      <text x="24" y="67" fill="#496379">CL2N · 18 training images · 50 paired draws · changes from uniform in percentage points</text>
+      <g font-weight="700" fill="#28475c">
+        <text x="24" y="111">Species</text>
+        <text x="300" y="111" text-anchor="end">Uniform</text>
+        <text x="455" y="111" text-anchor="middle">Targeted</text>
+        <text x="723" y="111" text-anchor="middle">Diverse</text>
+      </g>
+      <rect x="8" y="390" width="904" height="50" fill="#edf4f8" rx="6"/>
+      <path d="M455 126V436" stroke="#92a8b5" stroke-width="1.5"/><path d="M723 126V436" stroke="#92a8b5" stroke-width="1.5"/>
+      <g transform="translate(0 150)" font-weight="400">
+        <text x="24" y="6">Great Egret</text>
+        <text x="300" y="6" text-anchor="end">82.75%</text>
+        <rect x="449.35714285714283" y="-7" width="5.642857142857148" height="14" rx="2" fill="#b3481d"/>
+      <text x="611" y="6" text-anchor="end">−0.50</text><rect x="723" y="-7" width="78.99999999999993" height="14" rx="2" fill="#00736b"/>
+      <text x="879" y="6" text-anchor="end">+7.00</text>
+      </g>
+<g transform="translate(0 194)" font-weight="400">
+        <text x="24" y="6">Great Blue Heron</text>
+        <text x="300" y="6" text-anchor="end">84.75%</text>
+        <rect x="455" y="-7" width="33.85714285714288" height="14" rx="2" fill="#00736b"/>
+      <text x="611" y="6" text-anchor="end">+3.00</text><rect x="723" y="-7" width="14.107142857142806" height="14" rx="2" fill="#00736b"/>
+      <text x="879" y="6" text-anchor="end">+1.25</text>
+      </g>
+<g transform="translate(0 238)" font-weight="400">
+        <text x="24" y="6">Mallard</text>
+        <text x="300" y="6" text-anchor="end">94.00%</text>
+        <rect x="452.1785714285715" y="-7" width="2.8214285714285117" height="14" rx="2" fill="#b3481d"/>
+      <text x="611" y="6" text-anchor="end">−0.25</text><rect x="723" y="-7" width="53.60714285714297" height="14" rx="2" fill="#00736b"/>
+      <text x="879" y="6" text-anchor="end">+4.75</text>
+      </g>
+<g transform="translate(0 282)" font-weight="400">
+        <text x="24" y="6">Canada Goose</text>
+        <text x="300" y="6" text-anchor="end">98.00%</text>
+        <rect x="455" y="-7" width="11.285714285714295" height="14" rx="2" fill="#00736b"/>
+      <text x="611" y="6" text-anchor="end">+1.00</text><rect x="723" y="-7" width="16.92857142857144" height="14" rx="2" fill="#00736b"/>
+      <text x="879" y="6" text-anchor="end">+1.50</text>
+      </g>
+<g transform="translate(0 326)" font-weight="400">
+        <text x="24" y="6">Snowy Egret</text>
+        <text x="300" y="6" text-anchor="end">98.75%</text>
+        <rect x="455" y="-7" width="0" height="14" rx="2" fill="#00736b"/>
+      <text x="611" y="6" text-anchor="end">0.00</text><rect x="720.1785714285713" y="-7" width="2.8214285714286365" height="14" rx="2" fill="#b3481d"/>
+      <text x="879" y="6" text-anchor="end">−0.25</text>
+      </g>
+<g transform="translate(0 370)" font-weight="400">
+        <text x="24" y="6">Green Heron</text>
+        <text x="300" y="6" text-anchor="end">100.00%</text>
+        <rect x="455" y="-7" width="0" height="14" rx="2" fill="#00736b"/>
+      <text x="611" y="6" text-anchor="end">0.00</text><rect x="723" y="-7" width="0" height="14" rx="2" fill="#00736b"/>
+      <text x="879" y="6" text-anchor="end">0.00</text>
+      </g>
+<g transform="translate(0 414)" font-weight="700">
+        <text x="24" y="6">Mean recall</text>
+        <text x="300" y="6" text-anchor="end">93.04%</text>
+        <rect x="455" y="-7" width="6.113095238095239" height="14" rx="2" fill="#00736b"/>
+      <text x="611" y="6" text-anchor="end">+0.54</text><rect x="723" y="-7" width="26.80357142857145" height="14" rx="2" fill="#00736b"/>
+      <text x="879" y="6" text-anchor="end">+2.38</text>
+      </g>
+    </g>
+  </svg>
