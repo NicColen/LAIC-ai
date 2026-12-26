@@ -1,6 +1,69 @@
-# LAIC-ai · Bird species recognition in field photographs
+# LAIC-ai · Few-shot bird recognition
 
-**How much does a species prediction depend on where the detector draws the box?**
+**If you could label five observations of a species, would you trade one external example for a local one?**
+
+An observer can take twenty photographs of one bird in a minute. A classifier trained on those photographs has still seen just one encounter. This project studies what happens when the training budget is measured in distinct encounters, and when the training images come from a different source than the images being classified.
+
+**v0.1 is a runnable methods demonstration.** It trains three classifiers on invented feature vectors. No bird photographs, pretrained weights, credentials or network connection are required. The numbers below are software checks. They give no estimate of BioCLIP 2 or field performance.
+
+[Experiment protocol](docs/protocol.md) · [Synthetic data generator](src/data.mjs) · [Tests](test/) · [Field workflow](#from-a-field-image-to-a-species-score)
+
+## Run the demonstration
+
+Use Node.js 22 or 24 on a CPU. From the repository root, run the experiment and the tests.
+
+```sh
+node src/run.mjs
+node --test
+```
+
+To keep a run, choose a directory that does not yet exist. Repeating the same command with a different output directory produces the same files on the same runtime.
+
+```sh
+node src/run.mjs --seed 42 --draws 50 --out run-example
+```
+
+| Output | What it lets you check |
+| --- | --- |
+| `fixture.json` | Every synthetic vector, class, source, group and split |
+| `draws.jsonl` | Which examples were used and where the correct class ranked for each query |
+| `summary.json` | Settings, checksums, aggregate scores, class breakdowns and survey sensitivity |
+| `curve.svg` | The learning curves shown below, regenerated from this run |
+
+The command accepts a nonnegative integer seed and 1–1,000 draws. The seed changes which observations are selected. It leaves the invented dataset and evaluation questions fixed.
+
+## Two experiments on the same six classes
+
+**How many examples help?** Train on one, two, three and five external encounters per class. A larger training set includes the smaller one. Classifiers see the same examples and answer the same 45 queries on every draw.
+
+**What does one local example change?** For classes A–D, keep the first four external examples and replace only the fifth with a local observation. Classes E and F have no local training examples. They remain in the competition, which lets us check whether changing four classes harms the others. Repeat at two shots as a secondary check.
+
+![Synthetic external-only macro recall over 50 draws at one, two, three and five shots per species](examples/curve.svg)
+
+### Reading the synthetic run
+
+With seed 42 and 50 draws, the mean recall across the six classes was as follows. Each class gets one vote regardless of how many times it occurs.
+
+| Classifier | 1 shot | 2 shots | 3 shots | 5 shots |
+| --- | ---: | ---: | ---: | ---: |
+| Centered nearest prototype (CL2N) | 74.88% | 80.29% | 82.24% | 84.85% |
+| Cosine prototype | 76.21% | 81.24% | 82.87% | 85.98% |
+| Logistic regression | 74.90% | 80.11% | 82.00% | 84.26% |
+
+The five-shot CL2N swap changed mean recall for A–D by **−0.34 percentage points**. Dropping survey 1 changed the estimate to −1.57 points. Dropping survey 3 moved it to +0.55 points. This sign reversal is a useful check on the analysis. Fifty draws explore different training choices while the same five synthetic surveys still determine the evaluation.
+
+The source differences were designed into the generator. A real study would need independent reviewed observations, explicit checks for shared encounters and a comparison of labeling quality across sources. See the [protocol and limitations](docs/protocol.md) for the scoring equations, replay instructions and next experiment.
+
+## How the code fits together
+
+1. [Generate and validate rows](src/data.mjs). Reject shared groups across splits, unsupported query classes and invalid vectors.
+2. [Draw support examples](src/sample.mjs). Choose groups before views so a photographic burst gets no extra weight.
+3. [Fit the three classifiers](src/heads.mjs). Each classifier sees only the selected training examples.
+4. [Run matched conditions](src/experiment.mjs) and [score the fixed queries](src/metrics.mjs). Report paired differences for each class and survey.
+
+## Field research context
+
+The longer-term project connects the small-sample study to a second question. How much does a species prediction depend on where the detector draws the box?
 
 A distant bird may occupy only a few pixels. A tight crop can clip a wing, while a wider crop can include a second bird. This project studies the interaction between **object localization** and **fine-grained classification** in regional bird surveys.
 
@@ -36,7 +99,7 @@ A separate engineering pilot timed pretrained **RT-DETR R18 and R50** checkpoint
 
 The timings include preprocessing, inference and proposal merging. They exclude model loading, image decoding and report generation. Tiling also produced partial detections at tile boundaries. Whether the extra computation improves small-bird recall requires a separate comparison on fully reviewed scenes.
 
-The frozen BioCLIP 2 pipeline ran on synthetic paired crops to check feature extraction and classifier integration. The public repository contains this methods summary. Training code, survey images and checkpoints remain outside it.
+A separate integration check ran a frozen BioCLIP 2 pipeline on synthetic paired crops. The v0.1 demonstration above starts at the feature layer and generates its inputs directly. The image pipeline, field data and checkpoints remain outside this repository.
 
 ## Planned paired evaluation
 
@@ -45,3 +108,7 @@ The frozen BioCLIP 2 pipeline ran on synthetic paired crops to check feature ext
 3. **Evaluate the whole pipeline.** Return to all reference birds, including detector misses. Count a success only when a matched prediction also identifies the species correctly. Report unmatched detections separately.
 
 [The LADA split policy](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/ml-data-integrity.md) groups linked photographs before partitioning. A separate site holdout would test transfer to new backgrounds and survey conditions. No regional accuracy estimate is reported here.
+
+## Research background
+
+The planned encoder is [BioCLIP 2](https://arxiv.org/abs/2505.23883). The prototype and linear controls draw on [SimpleShot](https://arxiv.org/abs/1911.04623) and [Rethinking Few-Shot Image Classification](https://arxiv.org/abs/2003.11539). [WILDS](https://proceedings.mlr.press/v139/koh21a.html) motivates testing across different field conditions.

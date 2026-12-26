@@ -21,3 +21,21 @@ rad.json
 *.flf
 #Test results file
 TestResults.xml
+
+# Local experiments, inputs and environment
+node_modules/
+runs/
+run-*/
+data/
+features/
+checkpoints/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+.DS_Store
