@@ -54,9 +54,13 @@ class PublicBenchmark(unittest.TestCase):
         for taxon in birds.SPECIES:
             for split in ("support", "query"):
                 self.assertEqual(sum(r["taxon"] == taxon and r["split"] == split for r in rows), 8)
-        with patch.object(birds, "request", return_value=b'{"results":[]}'):
+        with patch.object(birds, "request", return_value=b'{"results":[]}') as request:
             with self.assertRaisesRegex(ValueError, "unavailable"):
                 birds.replay(rows)
+        batches = [call.args[0].split("/")[-1].split(",") for call in request.call_args_list]
+        self.assertTrue(all(1 <= len(ids) <= 30 for ids in batches))
+        self.assertEqual([int(value) for ids in batches for value in ids],
+                         [row["observation"] for row in rows])
 
     def test_paired_recall_weights_classes_and_draws_separately(self):
         labels = ["A", "A", "B", "B", "B"]

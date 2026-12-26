@@ -157,8 +157,10 @@ def replay(locked):
     ):
         raise ValueError("Invalid benchmark snapshot")
     current = {}
-    for start in range(0, len(locked), 40):
-        ids = ",".join(str(r["observation"]) for r in locked[start:start + 40])
+    # Keep observation-detail requests below the API's default 30-record page.
+    batch_size = 24
+    for start in range(0, len(locked), batch_size):
+        ids = ",".join(str(r["observation"]) for r in locked[start:start + batch_size])
         metadata = json.loads(request(f"{API}/{ids}", 32 * 1024 * 1024))
         current.update({r["id"]: r for r in metadata["results"]})
     pool = []
