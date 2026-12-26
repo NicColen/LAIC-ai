@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">External-only macro recall by shots per species</title>
+  <desc id="desc">Frozen BioCLIP 2 · 6 waterbird species · 48 held-out iNaturalist photos. Mean over 50 draws at 1, 2, 3, 5 shots per species, respectively. CL2N: 84.3%, 92.1%, 93.0%, 95.8%. Cosine: 83.1%, 91.8%, 94.2%, 96.0%. Linear: 84.0%, 91.8%, 92.9%, 94.2%.</desc>
+  <rect width="800" height="480" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f43" font-size="17">
+    <text x="30" y="40" font-size="26" font-weight="700">External-only macro recall</text>
+    <text x="770" y="39" text-anchor="end" fill="#435c70">Mean over 50 draws</text>
+    <text x="30" y="68" fill="#435c70">Frozen BioCLIP 2 · 6 waterbird species · 48 held-out iNaturalist photos</text>
+    <g transform="translate(84 103)">
+      <polyline points="0,0 58,0" fill="none" stroke="#2556b0" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(29 0)" fill="#2556b0" stroke="#2556b0" stroke-width="2.5"><circle r="8" fill="white"/></g><text x="72" y="6" font-weight="600">CL2N</text>
+    </g>
+    <g transform="translate(324 103)">
+      <polyline points="0,0 58,0" fill="none" stroke="#b9470d" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(29 0)" fill="#b9470d" stroke="#b9470d" stroke-width="2.5"><rect x="-4" y="-4" width="8" height="8" fill="white"/></g><text x="72" y="6" font-weight="600">Cosine</text>
+    </g>
+    <g transform="translate(564 103)">
+      <polyline points="0,0 58,0" fill="none" stroke="#007461" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(29 0)" fill="#007461" stroke="#007461" stroke-width="2.5"><path d="M0 -4 4 0 0 4 -4 0Z" stroke="none"/></g><text x="72" y="6" font-weight="600">Linear</text>
+    </g>
+    <g transform="translate(0 394)">
+      <path d="M84 0H744" stroke="#dbe3ea"/>
+      <text x="62" y="6" text-anchor="end" fill="#435c70">75%</text>
+    </g>
+    <g transform="translate(0 344)">
+      <path d="M84 0H744" stroke="#dbe3ea"/>
+      <text x="62" y="6" text-anchor="end" fill="#435c70">80%</text>
+    </g>
+    <g transform="translate(0 294)">
+      <path d="M84 0H744" stroke="#dbe3ea"/>
+      <text x="62" y="6" text-anchor="end" fill="#435c70">85%</text>
+    </g>
+    <g transform="translate(0 244)">
+      <path d="M84 0H744" stroke="#dbe3ea"/>
+      <text x="62" y="6" text-anchor="end" fill="#435c70">90%</text>
+    </g>
+    <g transform="translate(0 194)">
+      <path d="M84 0H744" stroke="#dbe3ea"/>
+      <text x="62" y="6" text-anchor="end" fill="#435c70">95%</text>
+    </g>
+    <g transform="translate(0 144)">
+      <path d="M84 0H744" stroke="#dbe3ea"/>
+      <text x="62" y="6" text-anchor="end" fill="#435c70">100%</text>
+    </g>
+    <path d="M84 144V394" stroke="#e4ebef"/>
+    <text x="84" y="425" text-anchor="middle">1</text>
+    <path d="M249 144V394" stroke="#e4ebef"/>
+    <text x="249" y="425" text-anchor="middle">2</text>
+    <path d="M414 144V394" stroke="#e4ebef"/>
+    <text x="414" y="425" text-anchor="middle">3</text>
+    <path d="M744 144V394" stroke="#e4ebef"/>
+    <text x="744" y="425" text-anchor="middle">5</text>
+    <text x="414" y="460" text-anchor="middle" font-weight="600">Shots per species</text>
+    <polyline points="84,300.67 249,222.75 414,213.58 744,185.67" fill="none" stroke="#2556b0" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="84,312.75 249,226.08 414,201.92 744,184" fill="none" stroke="#b9470d" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="84,304 249,225.67 414,214.83 744,202.33" fill="none" stroke="#007461" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(84 300.67)" fill="#2556b0" stroke="#2556b0" stroke-width="2.5"><circle r="8" fill="white"/></g>
+    <g transform="translate(249 222.75)" fill="#2556b0" stroke="#2556b0" stroke-width="2.5"><circle r="8" fill="white"/></g>
+    <g transform="translate(414 213.58)" fill="#2556b0" stroke="#2556b0" stroke-width="2.5"><circle r="8" fill="white"/></g>
+    <g transform="translate(744 185.67)" fill="#2556b0" stroke="#2556b0" stroke-width="2.5"><circle r="8" fill="white"/></g>
+    <g transform="translate(84 312.75)" fill="#b9470d" stroke="#b9470d" stroke-width="2.5"><rect x="-4" y="-4" width="8" height="8" fill="white"/></g>
+    <g transform="translate(249 226.08)" fill="#b9470d" stroke="#b9470d" stroke-width="2.5"><rect x="-4" y="-4" width="8" height="8" fill="white"/></g>
+    <g transform="translate(414 201.92)" fill="#b9470d" stroke="#b9470d" stroke-width="2.5"><rect x="-4" y="-4" width="8" height="8" fill="white"/></g>
+    <g transform="translate(744 184)" fill="#b9470d" stroke="#b9470d" stroke-width="2.5"><rect x="-4" y="-4" width="8" height="8" fill="white"/></g>
+    <g transform="translate(84 304)" fill="#007461" stroke="#007461" stroke-width="2.5"><path d="M0 -4 4 0 0 4 -4 0Z" stroke="none"/></g>
+    <g transform="translate(249 225.67)" fill="#007461" stroke="#007461" stroke-width="2.5"><path d="M0 -4 4 0 0 4 -4 0Z" stroke="none"/></g>
+    <g transform="translate(414 214.83)" fill="#007461" stroke="#007461" stroke-width="2.5"><path d="M0 -4 4 0 0 4 -4 0Z" stroke="none"/></g>
+    <g transform="translate(744 202.33)" fill="#007461" stroke="#007461" stroke-width="2.5"><path d="M0 -4 4 0 0 4 -4 0Z" stroke="none"/></g>
+  </g>
+</svg>
