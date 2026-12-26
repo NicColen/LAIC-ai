@@ -39,3 +39,6 @@ __pycache__/
 *.npy
 *.npz
 .DS_Store
+*.safetensors.tmp
+*.pyc
+.pytest_cache/

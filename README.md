@@ -4,7 +4,14 @@
 
 An observer can take twenty photographs of one bird in a minute. A classifier trained on those photographs has still seen just one encounter. This project studies what happens when the training budget is measured in distinct encounters, and when the training images come from a different source than the images being classified.
 
-**v0.1 is a runnable methods demonstration.** It trains three classifiers on invented feature vectors. No bird photographs, pretrained weights, credentials or network connection are required. The numbers below are software checks. They give no estimate of BioCLIP 2 or field performance.
+## Choose an experiment
+
+| Experiment | What runs | Inputs |
+| --- | --- | --- |
+| [v0.2 · Frozen BioCLIP 2](docs/frozen-features.md) | Extract 768-dimensional embeddings, verify the cache and replay few-shot classification | Generated geometric images, a pinned model checkpoint, Python and Node.js |
+| [v0.1 · Offline demonstration](#run-the-demonstration) | Train three classifiers directly on invented feature vectors | Node.js only |
+
+**Both are software checks.** The learning curves below come from v0.1. Neither experiment estimates species recognition performance in the field.
 
 [Experiment protocol](docs/protocol.md) · [Synthetic data generator](src/data.mjs) · [Tests](test/) · [Field workflow](#from-a-field-image-to-a-species-score)
 
@@ -99,7 +106,7 @@ A separate engineering pilot timed pretrained **RT-DETR R18 and R50** checkpoint
 
 The timings include preprocessing, inference and proposal merging. They exclude model loading, image decoding and report generation. Tiling also produced partial detections at tile boundaries. Whether the extra computation improves small-bird recall requires a separate comparison on fully reviewed scenes.
 
-A separate integration check ran a frozen BioCLIP 2 pipeline on synthetic paired crops. The v0.1 demonstration above starts at the feature layer and generates its inputs directly. The image pipeline, field data and checkpoints remain outside this repository.
+A separate integration check ran a frozen BioCLIP 2 pipeline on synthetic paired crops. The v0.1 demonstration starts at the feature layer. The v0.2 example runs the real frozen image encoder on generated shapes. Production code, field data and model weights remain outside this repository.
 
 ## Planned paired evaluation
 
