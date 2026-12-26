@@ -12,7 +12,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
-       github.head_ref == 'codex/waterbirds-pilot')
+       (github.head_ref == 'codex/waterbirds-pilot' || github.head_ref == 'codex/allocation-pilot'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -44,3 +44,8 @@ jobs:
         run: python -m bioclip fetch checkpoints/bioclip2.safetensors
       - name: Measure paired sample efficiency
         run: python -m benchmark.run runs/waterbirds checkpoints/bioclip2.safetensors
+      - name: Compare fixed-budget allocations twice on the same verified features
+        run: |
+          node benchmark/allocate.mjs runs/waterbirds runs/allocation
+          node benchmark/allocate.mjs runs/waterbirds runs/repeat
+          diff -ru runs/allocation runs/repeat
