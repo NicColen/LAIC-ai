@@ -29,10 +29,12 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Check eligibility and fetch public photos
+      - name: Verify published learning curve
+        run: node benchmark/figure.mjs | diff - examples/waterbirds.svg
+      - name: Recheck licenses, IDs and hashes before replay
         run: |
           python -m pip install Pillow==12.2.0
-          python -m benchmark.waterbirds runs/waterbirds --discover
+          python -m benchmark.waterbirds runs/waterbirds
       - name: Install CPU dependencies
         run: |
           python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
@@ -41,4 +43,4 @@ jobs:
       - name: Fetch and verify pinned BioCLIP 2 weights
         run: python -m bioclip fetch checkpoints/bioclip2.safetensors
       - name: Measure paired sample efficiency
-        run: python -m benchmark.run runs/waterbirds checkpoints/bioclip2.safetensors --discover
+        run: python -m benchmark.run runs/waterbirds checkpoints/bioclip2.safetensors

@@ -4,14 +4,23 @@
 
 An observer can take twenty photographs of one bird in a minute. A classifier trained on those photographs has still seen just one encounter. This project studies what happens when the training budget is measured in distinct encounters, and when the training images come from a different source than the images being classified.
 
+## First public benchmark
+
+With the frozen BioCLIP 2 encoder, how much does an extra observation help? On 48 held-out iNaturalist photographs across six waterbird species, the centered prototype classifier averaged **84.33% macro recall at one shot and 95.83% at five**. The second example per species contributed 7.79 of the 11.50 percentage points gained. The same query images were used in all 50 paired draws.
+
+![Waterbird learning curves using real photographs](examples/waterbirds.svg)
+
+[See the per-species results, uncertainty and replay instructions](docs/waterbirds.md). This small closed-set benchmark draws from 96 distinct observer accounts. It does not estimate performance on regional surveys.
+
 ## Choose an experiment
 
 | Experiment | What runs | Inputs |
 | --- | --- | --- |
+| [Public waterbirds](docs/waterbirds.md) | Compare 1, 2, 3 and 5 shots using frozen BioCLIP 2 | [iNaturalist Open Data](https://registry.opendata.aws/inaturalist-open-data/), 96 CC0 photos |
 | [v0.2 · Frozen BioCLIP 2](docs/frozen-features.md) | Extract 768-dimensional embeddings, verify the cache and replay few-shot classification | Generated geometric images, a pinned model checkpoint, Python and Node.js |
 | [v0.1 · Offline demonstration](#run-the-demonstration) | Train three classifiers directly on invented feature vectors | Node.js only |
 
-**Both are software checks.** The learning curves below come from v0.1. Neither experiment estimates species recognition performance in the field.
+The v0.1 and v0.2 demonstrations are software checks. The curves below use invented v0.1 features.
 
 [Experiment protocol](docs/protocol.md) · [Synthetic data generator](src/data.mjs) · [Tests](test/) · [Field workflow](#from-a-field-image-to-a-species-score)
 

@@ -159,7 +159,8 @@ def replay(locked):
     current = {}
     for start in range(0, len(locked), 40):
         ids = ",".join(str(r["observation"]) for r in locked[start:start + 40])
-        current.update({r["id"]: r for r in observations(id=ids, per_page=100)})
+        metadata = json.loads(request(f"{API}/{ids}", 32 * 1024 * 1024))
+        current.update({r["id"]: r for r in metadata["results"]})
     pool = []
     for entry in locked:
         record = current.get(entry["observation"], {})

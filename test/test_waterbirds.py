@@ -1,4 +1,5 @@
 """Offline public-benchmark checks. No API calls or photo downloads."""
+import json
 import unittest
 from pathlib import Path
 import tempfile
@@ -42,6 +43,20 @@ class PublicBenchmark(unittest.TestCase):
             rows[0]["sha256"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "changed"):
                 birds.select(pool, Path(tmp), rows)
+
+    def test_snapshot_integrity_and_missing_records(self):
+        rows = json.loads(birds.LOCK.read_bytes())
+        result = json.loads(birds.LOCK.with_name("results.json").read_bytes())
+        self.assertEqual(birds.digest(birds.packed(rows)), result["snapshotSha256"])
+        self.assertEqual(len(rows), 96)
+        for field in ("photo", "observation", "sha256"):
+            self.assertEqual(len({r[field] for r in rows}), 96)
+        for taxon in birds.SPECIES:
+            for split in ("support", "query"):
+                self.assertEqual(sum(r["taxon"] == taxon and r["split"] == split for r in rows), 8)
+        with patch.object(birds, "request", return_value=b'{"results":[]}'):
+            with self.assertRaisesRegex(ValueError, "unavailable"):
+                birds.replay(rows)
 
     def test_paired_recall_weights_classes_and_draws_separately(self):
         labels = ["A", "A", "B", "B", "B"]

@@ -5,7 +5,7 @@ const heads = [
 ]
 
 /** Draw mean recall on a linear shot axis. Keep coincident curves distinguishable. */
-export function figure({ settings: { shots, draws }, curve }) {
+export function figure({ settings: { shots, draws }, curve, benchmark }) {
   if (!Number.isSafeInteger(draws) || draws < 1 || shots.length < 2 ||
       shots.some((s, i) => !Number.isSafeInteger(s) || s <= (shots[i - 1] ?? 0))) {
     throw new RangeError('Expected positive draws and increasing shot counts')
@@ -34,7 +34,9 @@ export function figure({ settings: { shots, draws }, curve }) {
     `<polyline points="${points}" fill="none" stroke="${head.color}" stroke-width="3" stroke-dasharray="${head.dash}" stroke-linecap="round" stroke-linejoin="round"/>`
   const marker = (head, cx, cy) =>
     `<g transform="translate(${cx} ${cy})" fill="${head.color}" stroke="${head.color}" stroke-width="2.5">${head.mark}</g>`
-  const note = 'Synthetic vectors only · No field images or BioCLIP 2 inference'
+  const note = benchmark === 'waterbirds-v1'
+    ? 'Frozen BioCLIP 2 · 6 waterbird species · 48 held-out iNaturalist photos'
+    : 'Synthetic vectors only · No field images or BioCLIP 2 inference'
   const summary = series.map(h =>
     `${h.name}: ${h.values.map(v => (100 * v).toFixed(1) + '%').join(', ')}.`).join(' ')
 
