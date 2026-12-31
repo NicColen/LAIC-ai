@@ -1,0 +1,207 @@
+{
+  "seed": 42,
+  "draws": 50,
+  "budget": 18,
+  "initial": 12,
+  "supportPool": 48,
+  "queries": 48,
+  "primary": "cl2n",
+  "priorityCounts": {
+    "Anas platyrhynchos": 24,
+    "Ardea alba": 28,
+    "Ardea herodias": 41,
+    "Branta canadensis": 21,
+    "Butorides virescens": 31,
+    "Egretta thula": 5
+  },
+  "allInitialCorrect": 8,
+  "byHead": {
+    "cl2n": {
+      "uniform": {
+        "recall": 0.9304166666666667,
+        "sd": 0.02451261013347121,
+        "perSpecies": {
+          "Anas platyrhynchos": 0.94,
+          "Ardea alba": 0.8275,
+          "Ardea herodias": 0.8475,
+          "Branta canadensis": 0.98,
+          "Butorides virescens": 1,
+          "Egretta thula": 0.9875
+        }
+      },
+      "targeted": {
+        "recall": 0.9358333333333333,
+        "sd": 0.02459392427228951,
+        "perSpecies": {
+          "Anas platyrhynchos": 0.9375,
+          "Ardea alba": 0.8225,
+          "Ardea herodias": 0.8775000000000001,
+          "Branta canadensis": 0.99,
+          "Butorides virescens": 1,
+          "Egretta thula": 0.9875
+        },
+        "vsUniform": {
+          "gain": 0.005416666666666668,
+          "pairedSD": 0.02197299478905869,
+          "wins": 17,
+          "ties": 23,
+          "losses": 10,
+          "leaveOneQueryOut": [
+            0.0027976190476190475,
+            0.006250000000000001
+          ]
+        }
+      },
+      "diverse": {
+        "recall": 0.9541666666666668,
+        "sd": 0.018162078931419474,
+        "perSpecies": {
+          "Anas platyrhynchos": 0.9875,
+          "Ardea alba": 0.8975,
+          "Ardea herodias": 0.86,
+          "Branta canadensis": 0.995,
+          "Butorides virescens": 1,
+          "Egretta thula": 0.985
+        },
+        "vsUniform": {
+          "gain": 0.023750000000000018,
+          "pairedSD": 0.025003471981129156,
+          "wins": 37,
+          "ties": 8,
+          "losses": 5,
+          "leaveOneQueryOut": [
+            0.01255952380952381,
+            0.027380952380952384
+          ]
+        }
+      }
+    },
+    "cosine": {
+      "uniform": {
+        "recall": 0.9420833333333332,
+        "sd": 0.020535369217252686,
+        "perSpecies": {
+          "Anas platyrhynchos": 0.9525,
+          "Ardea alba": 0.8375,
+          "Ardea herodias": 0.8874999999999998,
+          "Branta canadensis": 1,
+          "Butorides virescens": 1,
+          "Egretta thula": 0.975
+        }
+      },
+      "targeted": {
+        "recall": 0.948333333333333,
+        "sd": 0.021343747458109488,
+        "perSpecies": {
+          "Anas platyrhynchos": 0.9475,
+          "Ardea alba": 0.8400000000000001,
+          "Ardea herodias": 0.9199999999999999,
+          "Branta canadensis": 1,
+          "Butorides virescens": 1,
+          "Egretta thula": 0.9824999999999999
+        },
+        "vsUniform": {
+          "gain": 0.00625,
+          "pairedSD": 0.019654127358451255,
+          "wins": 19,
+          "ties": 21,
+          "losses": 10,
+          "leaveOneQueryOut": [
+            0.0036904761904761898,
+            0.007261904761904761
+          ]
+        }
+      },
+      "diverse": {
+        "recall": 0.9608333333333335,
+        "sd": 0.013591255358583397,
+        "perSpecies": {
+          "Anas platyrhynchos": 1,
+          "Ardea alba": 0.895,
+          "Ardea herodias": 0.8875,
+          "Branta canadensis": 1,
+          "Butorides virescens": 1,
+          "Egretta thula": 0.9824999999999999
+        },
+        "vsUniform": {
+          "gain": 0.018750000000000017,
+          "pairedSD": 0.019207384286026846,
+          "wins": 33,
+          "ties": 14,
+          "losses": 3,
+          "leaveOneQueryOut": [
+            0.008214285714285714,
+            0.021607142857142853
+          ]
+        }
+      }
+    },
+    "linear": {
+      "uniform": {
+        "recall": 0.9291666666666666,
+        "sd": 0.019982631347136338,
+        "perSpecies": {
+          "Anas platyrhynchos": 0.9525,
+          "Ardea alba": 0.7849999999999999,
+          "Ardea herodias": 0.84,
+          "Branta canadensis": 1,
+          "Butorides virescens": 1,
+          "Egretta thula": 0.9975
+        }
+      },
+      "targeted": {
+        "recall": 0.4800000000000002,
+        "sd": 0.016115899671511443,
+        "perSpecies": {
+          "Anas platyrhynchos": 0.47,
+          "Ardea alba": 0.5425,
+          "Ardea herodias": 0.7274999999999999,
+          "Branta canadensis": 0.42,
+          "Butorides virescens": 0.62,
+          "Egretta thula": 0.09999999999999999
+        },
+        "vsUniform": {
+          "gain": -0.44916666666666666,
+          "pairedSD": 0.02288255036290997,
+          "wins": 0,
+          "ties": 0,
+          "losses": 50,
+          "leaveOneQueryOut": [
+            -0.46589285714285716,
+            -0.4444642857142857
+          ]
+        }
+      },
+      "diverse": {
+        "recall": 0.9425,
+        "sd": 0.01589898669028245,
+        "perSpecies": {
+          "Anas platyrhynchos": 1,
+          "Ardea alba": 0.8374999999999999,
+          "Ardea herodias": 0.8175,
+          "Branta canadensis": 1,
+          "Butorides virescens": 1,
+          "Egretta thula": 1
+        },
+        "vsUniform": {
+          "gain": 0.01333333333333334,
+          "pairedSD": 0.02310904103977009,
+          "wins": 29,
+          "ties": 12,
+          "losses": 9,
+          "leaveOneQueryOut": [
+            0.004583333333333335,
+            0.018035714285714287
+          ]
+        }
+      }
+    }
+  },
+  "controlRecall": 0.9314583333333333,
+  "targetingGainOverControl": 0.004375000000000018,
+  "snapshotSha256": "1b58aa635925241b5a48dba70049c87866d5a43a4df94af437504b4e4bc82026",
+  "modelRevision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "runtime": "v24.24.0",
+  "evaluatorSha256": "670aadf1721370848cc9a444b4351897abdf6a3462443f87240a8860d3d42060",
+  "policySha256": "0371d3e39161e18a4037b11c52a2f64b9053718713a6c9956daf3092889c8946"
+}

@@ -6,6 +6,12 @@ Imagine you have labeled one clear photograph of a plover. You have time for one
 
 The repeat might reveal a marking hidden by a folded wing. A fresh encounter could show the bird against a different shoreline. Would the distant view help distinguish lookalikes when little detail is visible? [Our proposed field experiment](docs/next-encounter.md) would test all three choices on the same set of birds.
 
+## Where should six more observations go?
+
+Start with two photographs of each of six waterbird species. With six additional training slots, choosing a visually different third example for each species gave **95.42%** mean recall for CL2N. Random selection at equal quotas gave **93.04%**, and giving two additional examples to each of the three weakest classes gave **93.58%**.
+
+[Compare the three policies](docs/allocation.md) on the same 48 held-out queries. The experiment reuses an existing species index. It measures selection within a labeled archive, with no claim about the cost of identifying unknown species.
+
 ## First public benchmark
 
 With frozen BioCLIP 2 features, the centered prototype classifier (CL2N) averaged **84.33% macro recall at one observation per species and 95.83% at five**. All 50 paired draws used the same 48 held-out iNaturalist photographs across six waterbird species.
@@ -20,6 +26,7 @@ The second observation per species accounted for 7.79 of the 11.50 percentage po
 
 | Experiment | What runs | Inputs |
 | --- | --- | --- |
+| [Fixed-budget selection](docs/allocation.md) | Choose 18 examples by uniform, targeted or diverse selection | Same public waterbird cohort and cached features |
 | [Public waterbirds](docs/waterbirds.md) | Compare 1, 2, 3 and 5 shots using frozen BioCLIP 2 | [iNaturalist Open Data](https://registry.opendata.aws/inaturalist-open-data/), 96 CC0 photos |
 | [v0.2 · Frozen BioCLIP 2](docs/frozen-features.md) | Extract 768-dimensional embeddings, verify the cache and replay few-shot classification | Generated geometric images, a pinned model checkpoint, Python and Node.js |
 | [v0.1 · Offline demonstration](#run-the-demonstration) | Train three classifiers directly on invented feature vectors | Node.js only |

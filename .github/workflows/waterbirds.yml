@@ -12,7 +12,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
-       github.head_ref == 'codex/waterbirds-pilot')
+       (github.head_ref == 'codex/waterbirds-pilot' || github.head_ref == 'codex/allocation-pilot'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -31,6 +31,8 @@ jobs:
           package-manager-cache: false
       - name: Verify published learning curve
         run: node benchmark/figure.mjs | diff - examples/waterbirds.svg
+      - name: Verify published allocation figure
+        run: node benchmark/allocation-figure.mjs | diff - examples/allocation.svg
       - name: Recheck licenses, IDs and hashes before replay
         run: |
           python -m pip install Pillow==12.2.0
@@ -44,3 +46,10 @@ jobs:
         run: python -m bioclip fetch checkpoints/bioclip2.safetensors
       - name: Measure paired sample efficiency
         run: python -m benchmark.run runs/waterbirds checkpoints/bioclip2.safetensors
+      - name: Compare fixed-budget allocations twice on the same verified features
+        run: |
+          node benchmark/allocate.mjs runs/waterbirds runs/allocation
+          node benchmark/allocate.mjs runs/waterbirds runs/repeat
+          diff -ru runs/allocation runs/repeat
+      - name: Diagnose linear sensitivity to the selected class counts
+        run: node benchmark/probe.mjs runs/waterbirds runs/allocation
