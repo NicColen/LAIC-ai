@@ -1,16 +1,20 @@
-# LAIC-ai · Few-shot bird recognition
+# Which bird photograph should we label next?
 
-**If you could label five observations of a species, would you trade one external example for a local one?**
+**LAIC-ai · Few-shot bird recognition**
 
-An observer can take twenty photographs of one bird in a minute. A classifier trained on those photographs has still seen just one encounter. This project studies what happens when the training budget is measured in distinct encounters, and when the training images come from a different source than the images being classified.
+Imagine you have labeled one clear photograph of a plover. You have time for one more. Do you pick another frame from the same burst, an equally clear photograph from a new encounter, or a distant but identifiable plover from a third visit?
+
+The repeat might reveal a marking hidden by a folded wing. A fresh encounter could show the bird against a different shoreline. Would the distant view help distinguish lookalikes when little detail is visible? [Our proposed field experiment](docs/next-encounter.md) would test all three choices on the same set of birds.
 
 ## First public benchmark
 
-With the frozen BioCLIP 2 encoder, how much does an extra observation help? On 48 held-out iNaturalist photographs across six waterbird species, the centered prototype classifier averaged **84.33% macro recall at one shot and 95.83% at five**. The second example per species contributed 7.79 of the 11.50 percentage points gained. The same query images were used in all 50 paired draws.
+With frozen BioCLIP 2 features, the centered prototype classifier (CL2N) averaged **84.33% macro recall at one observation per species and 95.83% at five**. All 50 paired draws used the same 48 held-out iNaturalist photographs across six waterbird species.
+
+The second observation per species accounted for 7.79 of the 11.50 percentage points gained. That step used **six more labels**. The value of a single extra photograph remains an open question.
 
 ![Waterbird learning curves using real photographs](examples/waterbirds.svg)
 
-[See the per-species results, uncertainty and replay instructions](docs/waterbirds.md). This small closed-set benchmark draws from 96 distinct observer accounts. It does not estimate performance on regional surveys.
+[See the per-species results, uncertainty and replay instructions](docs/waterbirds.md). All 96 photos came from one source, with one photo per observer account. The pilot has no repeat views to compare and no geographically held-out survey panel to measure regional transfer.
 
 ## Choose an experiment
 
